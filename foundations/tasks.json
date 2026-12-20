@@ -1,0 +1,602 @@
+{
+  "_comment": "Single source of truth for the foundation plan. Edit minutes/tasks here, then run: python build_foundation.py . type: R=Read, B=Build, X=Break it on purpose, V=Verify/Review/Write-up. docs paths are relative to docs/oss/python/.",
+  "modules": [
+    {
+      "id": "M0",
+      "title": "Setup and sanity check",
+      "notes": null,
+      "goal": "Version-pinned environment aur ek chalta hua graph.",
+      "done_when": "ex01 {'text': 'ab'} print kare aur versions sahi dikhein.",
+      "tasks": [
+        {
+          "id": "0.1",
+          "type": "B",
+          "min": 20,
+          "title": "Create venv, install pinned requirements.txt (Python 3.11+)",
+          "docs": [],
+          "ex": []
+        },
+        {
+          "id": "0.2",
+          "type": "B",
+          "min": 10,
+          "title": "Run ex01_hello_graph.py; print installed versions",
+          "docs": [],
+          "ex": [
+            "ex01"
+          ]
+        },
+        {
+          "id": "0.3",
+          "type": "B",
+          "min": 15,
+          "title": "Create provider API key + local .env (never commit); optional LangSmith key for tracing",
+          "docs": [],
+          "ex": []
+        },
+        {
+          "id": "0.4",
+          "type": "R",
+          "min": 15,
+          "title": "Read install + LangChain and LangGraph overviews",
+          "docs": [
+            "langchain/install.md",
+            "langchain/overview.md",
+            "langgraph/overview.md"
+          ],
+          "ex": []
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "title": "Mental model: runtime vs framework vs harness",
+      "notes": "01_mental_model.md",
+      "goal": "Kaunsi layer kab, aur purana code kaise pehchano.",
+      "done_when": "Bina notes dekhe LangGraph, LangChain aur Deep Agents ka farak aur 5 v1 changes bata pao.",
+      "tasks": [
+        {
+          "id": "1.1",
+          "type": "R",
+          "min": 35,
+          "title": "Runtimes, frameworks, harnesses; providers and models",
+          "docs": [
+            "concepts/products.md",
+            "concepts/providers-and-models.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "1.2",
+          "type": "R",
+          "min": 25,
+          "title": "LangChain philosophy + component architecture",
+          "docs": [
+            "langchain/philosophy.md",
+            "langchain/component-architecture.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "1.3",
+          "type": "R",
+          "min": 30,
+          "title": "v1 migration guides (create_react_agent -> create_agent, namespace, content blocks)",
+          "docs": [
+            "migrate/langgraph-v1.md",
+            "migrate/langchain-v1.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "1.4",
+          "type": "R",
+          "min": 15,
+          "title": "Backward compatibility policy",
+          "docs": [
+            "langgraph/backward-compatibility.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "1.5",
+          "type": "V",
+          "min": 25,
+          "title": "Write a 1-page layer diagram + a MAF-to-LangGraph mapping stub (fill it in as you learn)",
+          "docs": [],
+          "ex": []
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "LangChain 1.x foundations",
+      "notes": "02_langchain_foundations.md",
+      "goal": "Model, messages, tools, structured output aur create_agent par haath saaf.",
+      "done_when": "Blank file se tool wala agent, memory aur typed output ke saath bana pao.",
+      "tasks": [
+        {
+          "id": "2.1",
+          "type": "R",
+          "min": 40,
+          "title": "Models: init_chat_model, invoke/stream/batch, parameters",
+          "docs": [
+            "langchain/models.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "2.2",
+          "type": "B",
+          "min": 30,
+          "title": "Standalone model calls (invoke, stream, batch) with your provider",
+          "docs": [],
+          "ex": [
+            "ex10"
+          ]
+        },
+        {
+          "id": "2.3",
+          "type": "R",
+          "min": 35,
+          "title": "Messages: types, content blocks, tool calls, usage metadata",
+          "docs": [
+            "langchain/messages.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "2.4",
+          "type": "R",
+          "min": 50,
+          "title": "Tools: @tool, schema, context access, execution, error handling",
+          "docs": [
+            "langchain/tools.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "2.5",
+          "type": "R",
+          "min": 35,
+          "title": "Structured output: ProviderStrategy vs ToolStrategy",
+          "docs": [
+            "langchain/structured-output.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "2.6",
+          "type": "R",
+          "min": 45,
+          "title": "Agents (create_agent, state, streaming) + runtime",
+          "docs": [
+            "langchain/agents.md",
+            "langchain/runtime.md",
+            "langchain/quickstart.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "2.7",
+          "type": "B",
+          "min": 75,
+          "title": "Tool loop haath se (ex09), phir create_agent offline: ToolRuntime, tool errors, memory, structured output (ex12)",
+          "docs": [],
+          "ex": [
+            "ex09",
+            "ex12"
+          ]
+        },
+        {
+          "id": "2.8",
+          "type": "B",
+          "min": 45,
+          "title": "PROJECT P01: typed tool agent (2 tools, memory via thread_id, Pydantic structured output)",
+          "docs": [],
+          "ex": [
+            "ex10"
+          ],
+          "project": "P01"
+        },
+        {
+          "id": "2.9",
+          "type": "X",
+          "min": 20,
+          "title": "Break it: tool raises, bad tool args, unknown tool, provider switch",
+          "docs": [],
+          "ex": []
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Graph API core: state, nodes, edges",
+      "notes": "03_graph_state_nodes_edges.md",
+      "goal": "Kisi bhi workflow ko state, nodes aur edges mein tod pao, aur updates ka result predict kar pao.",
+      "done_when": "Calculator agent blank file se ban jaye aur har reducer ki wajah bata pao.",
+      "tasks": [
+        {
+          "id": "3.1",
+          "type": "R",
+          "min": 45,
+          "title": "Graph API overview: graphs, super-steps, StateGraph, compile, state, reducers",
+          "docs": [
+            "langgraph/graph-api.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "3.2",
+          "type": "R",
+          "min": 45,
+          "title": "Define and update state: schemas, reducers, Overwrite, private state, Pydantic",
+          "docs": [
+            "langgraph/graph-api-state.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "3.3",
+          "type": "B",
+          "min": 40,
+          "title": "Hello graph + reducers",
+          "docs": [],
+          "ex": [
+            "ex01",
+            "ex02"
+          ]
+        },
+        {
+          "id": "3.4",
+          "type": "B",
+          "min": 30,
+          "title": "Input/output/private schemas and the streaming leak",
+          "docs": [],
+          "ex": [
+            "ex03"
+          ]
+        },
+        {
+          "id": "3.5",
+          "type": "R",
+          "min": 35,
+          "title": "Nodes, edges, START/END, runtime context (re-read Nodes/Edges/Runtime context sections)",
+          "docs": [
+            "langgraph/graph-api.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "3.6",
+          "type": "R",
+          "min": 25,
+          "title": "Visualization + build checklist",
+          "docs": [
+            "langgraph/graph-api-visualize.md",
+            "langgraph/use-graph-api.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "3.7",
+          "type": "B",
+          "min": 60,
+          "title": "Official quickstart (calculator agent), then rebuild from memory",
+          "docs": [
+            "langgraph/quickstart.md"
+          ],
+          "ex": [
+            "ex09"
+          ]
+        },
+        {
+          "id": "3.8",
+          "type": "X",
+          "min": 20,
+          "title": "Break it: mutate state in place, parallel writes with no reducer, invoke before compile",
+          "docs": [],
+          "ex": []
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Control flow: branches, loops, Send, Command",
+      "notes": "04_control_flow_send_command.md",
+      "goal": "Sequence, parallel, condition, loop, map-reduce: sab raaste bana pao.",
+      "done_when": "Edge, Command ya Send: sahi chuno aur wajah do.",
+      "tasks": [
+        {
+          "id": "4.1",
+          "type": "R",
+          "min": 40,
+          "title": "Sequences, branches, parallel, defer, loops, recursion limit, async",
+          "docs": [
+            "langgraph/graph-api-control-flow.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "4.2",
+          "type": "B",
+          "min": 45,
+          "title": "Parallel, defer, conditional, loop, recursion",
+          "docs": [],
+          "ex": [
+            "ex04"
+          ]
+        },
+        {
+          "id": "4.3",
+          "type": "R",
+          "min": 40,
+          "title": "Send for map-reduce, Command for update+route",
+          "docs": [
+            "langgraph/graph-api-send-command.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "4.4",
+          "type": "B",
+          "min": 40,
+          "title": "Send map-reduce and Command routing",
+          "docs": [],
+          "ex": [
+            "ex05"
+          ]
+        },
+        {
+          "id": "4.5",
+          "type": "R",
+          "min": 45,
+          "title": "Thinking in the Graph API (email agent design walkthrough)",
+          "docs": [
+            "langgraph/thinking-in-graph-api.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "4.6",
+          "type": "B",
+          "min": 60,
+          "title": "PROJECT P02: email triage graph (stub nodes, Command routing, human-review branch placeholder)",
+          "docs": [],
+          "ex": [],
+          "project": "P02"
+        },
+        {
+          "id": "4.7",
+          "type": "X",
+          "min": 30,
+          "title": "Break it: static edge + Command mix, Command(update=...) as input, runaway loop",
+          "docs": [],
+          "ex": []
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "Node reliability: retry, timeout, errors, cache",
+      "notes": "05_node_reliability.md",
+      "goal": "Nodes jo retry par safe hon, time mein bandhe hon, aur repeat par saste.",
+      "done_when": "Default retry list yaad ho aur ek idempotent node bana pao.",
+      "tasks": [
+        {
+          "id": "5.1",
+          "type": "R",
+          "min": 30,
+          "title": "Configure nodes: runtime config, retry, timeout, error handler, defaults, caching, execution_info",
+          "docs": [
+            "langgraph/graph-api-nodes.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "5.2",
+          "type": "B",
+          "min": 40,
+          "title": "Retry, error handler, timeout, cache, node defaults",
+          "docs": [],
+          "ex": [
+            "ex06"
+          ]
+        },
+        {
+          "id": "5.3",
+          "type": "R",
+          "min": 20,
+          "title": "Fault tolerance: retries + timeouts sections only (rest belongs to Category 3)",
+          "docs": [
+            "langgraph/fault-tolerance.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "5.4",
+          "type": "B",
+          "min": 45,
+          "title": "PROJECT P03: harden P02 with retry, timeout, error_handler and a cached doc-search node",
+          "docs": [],
+          "ex": [],
+          "project": "P03"
+        },
+        {
+          "id": "5.5",
+          "type": "X",
+          "min": 25,
+          "title": "Break it: timeout on a sync node, non-retryable exception, side effect before failure",
+          "docs": [],
+          "ex": []
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "title": "Functional API and the Pregel runtime",
+      "notes": "06_functional_api_and_pregel.md",
+      "goal": "Workflow likhne ka doosra tareeka, aur dono ke neeche ka engine.",
+      "done_when": "Resume = replay samjha pao, aur @task kab zaroori hai bata pao.",
+      "tasks": [
+        {
+          "id": "6.1",
+          "type": "R",
+          "min": 45,
+          "title": "Functional API: entrypoint, task, resume, determinism, idempotency, pitfalls",
+          "docs": [
+            "langgraph/functional-api.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "6.2",
+          "type": "B",
+          "min": 30,
+          "title": "entrypoint/task with interrupt and resume; `previous` memory",
+          "docs": [],
+          "ex": [
+            "ex07"
+          ]
+        },
+        {
+          "id": "6.3",
+          "type": "R",
+          "min": 40,
+          "title": "Pregel runtime: actors, channels, plan/execute/update, DeltaChannel",
+          "docs": [
+            "langgraph/pregel.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "6.4",
+          "type": "B",
+          "min": 40,
+          "title": "PROJECT P04: approval workflow written twice (Graph API and Functional API); write the trade-off note",
+          "docs": [],
+          "ex": [
+            "ex07"
+          ],
+          "project": "P04"
+        },
+        {
+          "id": "6.5",
+          "type": "X",
+          "min": 25,
+          "title": "Break it: side effect outside a task, non-serializable task output, non-deterministic control flow",
+          "docs": [],
+          "ex": []
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "title": "Subgraphs and workflow patterns",
+      "notes": "07_subgraphs_and_workflow_patterns.md",
+      "goal": "Graphs jodna, aur paanch standard patterns pehchanna.",
+      "done_when": "Problem sunte hi pattern ka naam, aur subgraph / task / node mein se sahi chunav.",
+      "tasks": [
+        {
+          "id": "7.1",
+          "type": "R",
+          "min": 50,
+          "title": "Subgraphs: communication patterns, persistence modes, viewing and streaming",
+          "docs": [
+            "langgraph/use-subgraphs.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "7.2",
+          "type": "B",
+          "min": 35,
+          "title": "Shared-key vs wrapper subgraphs, Command.PARENT, subgraph streaming",
+          "docs": [],
+          "ex": [
+            "ex08"
+          ]
+        },
+        {
+          "id": "7.3",
+          "type": "R",
+          "min": 60,
+          "title": "Workflows and agents: chaining, parallelization, routing, orchestrator-worker, evaluator-optimizer",
+          "docs": [
+            "langgraph/workflows-agents.md"
+          ],
+          "ex": []
+        },
+        {
+          "id": "7.4",
+          "type": "B",
+          "min": 90,
+          "title": "PROJECT P05: pattern gallery - all five patterns, scripted LLM first, then one live",
+          "docs": [],
+          "ex": [
+            "ex11"
+          ],
+          "project": "P05"
+        },
+        {
+          "id": "7.5",
+          "type": "X",
+          "min": 20,
+          "title": "Break it: reducer double-count across a subgraph, wrong Command.PARENT annotation",
+          "docs": [],
+          "ex": []
+        },
+        {
+          "id": "7.6",
+          "type": "V",
+          "min": 15,
+          "title": "Write the 'which pattern when' decision table",
+          "docs": [],
+          "ex": []
+        }
+      ]
+    },
+    {
+      "id": "M8",
+      "title": "Capstone and consolidation",
+      "notes": "08_cheatsheet_and_pitfalls.md",
+      "goal": "Sab kuch ek live project mein, phir pakka karna.",
+      "done_when": "Capstone live chale, aur core primitives blank file se likh pao.",
+      "tasks": [
+        {
+          "id": "8.1",
+          "type": "B",
+          "min": 150,
+          "title": "PROJECT P06 (capstone): live email support agent - LLM classify, tools, structured output, Command routing, retries, one subgraph, rendered diagram, README",
+          "docs": [],
+          "ex": [],
+          "project": "P06"
+        },
+        {
+          "id": "8.2",
+          "type": "V",
+          "min": 45,
+          "title": "Recall test: note 08 ka 'sab kuch ek graph mein' aur Final 10, bina dekhe",
+          "docs": [],
+          "ex": []
+        },
+        {
+          "id": "8.3",
+          "type": "V",
+          "min": 45,
+          "title": "Finish the LangGraph vs MAF mapping note; list 5 things you would do differently",
+          "docs": [],
+          "ex": []
+        },
+        {
+          "id": "8.4",
+          "type": "V",
+          "min": 90,
+          "title": "Spaced revision: note 08 ka Din 3 / 7 / 21 plan (poore phase mein phaila hua)",
+          "docs": [],
+          "ex": []
+        }
+      ]
+    }
+  ]
+}

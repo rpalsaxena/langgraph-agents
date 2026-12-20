@@ -1,0 +1,20 @@
+# environments & secrets
+.venv/
+.env
+.env.*
+!.env.example
+
+# python / tooling caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# local mirror of official docs (re-downloadable, large)
+.reference/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.claude/
