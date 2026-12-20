@@ -90,6 +90,7 @@ uv add --dev ruff pytest pre-commit
 **Kyun:** Default settings sab kuch ya kuch bhi nahi pakadti. Hum rules chunte hain:
 - `E` (style errors), `F` (unused imports/variables, jo tumhari common galti hai), `I` (imports ka order), `B` (bugs ke patterns), `UP` (purana Python syntax).
 - `line-length = 100`: Hinglish comments aur long prompts ke liye thoda space.
+- `ignore = ["E501"]`: line-too-long ka rule band. `ruff format` code ko khud wrap kar deta hai, aur lambi prompt strings/comments par yeh rule bas shor machata hai (humare exercises mein 48 aise errors aaye the).
 
 `pyproject.toml` ke **end mein** yeh add karo:
 
@@ -100,6 +101,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -108,6 +110,18 @@ testpaths = ["tests"]
 `testpaths` pytest ko batata hai ki tests kahan dhoondhe, taaki woh `.venv` jaisi folders mein na bhatke.
 
 **Checkpoint:** `uv run ruff --version` version dikhaye.
+
+### Step 4b: Purani files ko ek baar saaf karo
+
+Agar repo mein pehle se code hai, toh pehli baar lint aur format chala do, warna pre-commit pehle hi commit par sab badal dega:
+
+```powershell
+uv run ruff check --fix .
+uv run ruff format .
+uv run ruff check .
+```
+
+**Checkpoint:** aakhri command `All checks passed!` bole. `I001` (import order) jaise errors `--fix` khud theek kar deta hai.
 
 ---
 
